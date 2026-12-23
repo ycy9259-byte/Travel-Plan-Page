@@ -3209,7 +3209,7 @@
       "家庭A",
       "家庭B"
     ],
-    "budgetSummary": "六人、两个家庭，未知归属待分配，不自动均分。五笔住宿合计¥5069.90已支付，已从预计费用撤出；订单与手工账单分别展示、不重复自动入账。两家机票各¥1944已支付但不计当前账单统计。",
+    "budgetSummary": "六人、两个家庭；已支付订单和已支付机票计入已记录实际费用。个人付款人与参与分摊人未明确的订单，只计入总费用，不自动均分或生成转账。",
     "externalPaidItems": [
       {
         "id": "flight-family-a",
@@ -3218,8 +3218,8 @@
         "amountCents": 194400,
         "currency": "CNY",
         "paymentStatus": "paid",
-        "includeInStatistics": false,
-        "note": "该家庭独立购票，具体成员待分配；不自动导入账单"
+        "includeInStatistics": true,
+        "note": "已支付机票，计入已记录总费用；具体成员和付款人待分配，不自动均分个人应付金额。"
       },
       {
         "id": "flight-family-b",
@@ -3228,8 +3228,8 @@
         "amountCents": 194400,
         "currency": "CNY",
         "paymentStatus": "paid",
-        "includeInStatistics": false,
-        "note": "该家庭独立购票，具体成员待分配；不自动导入账单"
+        "includeInStatistics": true,
+        "note": "已支付机票，计入已记录总费用；具体成员和付款人待分配，不自动均分个人应付金额。"
       }
     ]
   },
