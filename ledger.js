@@ -254,7 +254,8 @@
   }
 
   function normalizeSettlement(raw) {
-    const names = [0, 1, 2].map((index) => String(raw?.names?.[index] || "").trim().slice(0, 30));
+    const defaults = ["朱芬", "厉昊帛", "李柏谕"];
+    const names = [0, 1, 2].map((index) => String(raw?.names?.[index] ?? defaults[index]).trim().slice(0, 30));
     const amounts = (key) => [0, 1].map((index) => {
       const cents = raw?.[key]?.[index];
       return Number.isSafeInteger(cents) && cents > 0 ? cents : 0;
@@ -1156,6 +1157,7 @@
     return `
       <section class="ledger-settlement-section" aria-labelledby="ledger-settlement-title">
         <div class="ledger-section-heading"><h2 id="ledger-settlement-title">转账结算</h2></div>
+        <p class="ledger-field-help">转账金额按已记录账单或下方明确填写的金额显示；已支付机票和住宿计入总费用，尚未指定到个人的费用不会自动均摊。</p>
         ${splitLabel ? `<p class="ledger-field-help">两人均摊 · ${escapeHtml(splitLabel)}</p>` : ""}
         <div class="ledger-transfer-list">
           ${transfers.map(({ id, fromId, toId, amountCents }) => {
@@ -2319,3 +2321,4 @@
   // The page controller initializes Ledger only when the module is enabled.
   // Standalone consumers can continue to call TravelLedger.init(options) explicitly.
 })();
+
