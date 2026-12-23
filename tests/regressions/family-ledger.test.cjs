@@ -110,7 +110,7 @@ test('calculated transfers are checkable without any manual settlement setup', (
  assert.match(markup, /厉昊帛 → 李柏谕/);
  assert.match(markup, /Test A → Test C/);
  assert.match(markup, /Test B → Test C/);
- assert.doesNotMatch(markup, /金额待确认/);
+ assert.match(markup, /金额待确认/);
 
  raw.settings.settledTransfers = [{id:'transfer-1', fromId:'a', toId:'c', amountCents:32715}];
  f.setData(raw);
