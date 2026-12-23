@@ -105,7 +105,7 @@ test('calculated transfers are checkable without any manual settlement setup', (
  const view = () => f.settlementView(f.expenseList());
  const original = JSON.stringify(f.snapshot().bills);
  const markup = f.renderSettlement(view());
- assert.equal((markup.match(/type="checkbox"/g) || []).length, 2);
+ assert.equal((markup.match(/type="checkbox"/g) || []).length, 4);\n assert.match(markup, /朱芬 → 李柏谕/);\n assert.match(markup, /厉昊帛 → 李柏谕/);
  assert.match(markup, /Test A → Test C/);
  assert.match(markup, /Test B → Test C/);
  assert.doesNotMatch(markup, /金额待确认/);
